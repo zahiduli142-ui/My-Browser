@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advance Multimedia Browser</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background-color: #111;
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+    }
+    header img {
+      width: 100px;
+    }
+    h1 {
+      margin: 10px 0;
+    }
+    .search-container {
+      margin: 40px auto;
+      padding: 20px;
+      max-width: 700px;
+      background: #222;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    .search-container input {
+      width: 80%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      margin-bottom: 20px;
+    }
+    .search-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .search-buttons button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #28a745;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    .search-buttons button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Advance Multimedia Logo">
+    <h1>Advance Multimedia Browser</h1>
+    <p>Zahidul Islam Zahid, Paril, Singair, Manikganj</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchQuery" placeholder="Type your search here...">
+    <div class="search-buttons">
+      <button onclick="search('google')">🌍 Google</button>
+      <button onclick="search('youtube')">▶️ YouTube</button>
+      <button onclick="search('gmail')">📧 Gmail</button>
+      <button onclick="search('nid')">🆔 NID Service</button>
+      <button onclick="search('land')">🏠 Land Service</button>
+      <button onclick="search('facebook')">📘 Facebook</button>
+      <button onclick="search('twitter')">🐦 Twitter</button>
+      <button onclick="search('instagram')">📸 Instagram</button>
+      <button onclick="search('linkedin')">💼 LinkedIn</button>
+    </div>
+  </div>
+
+  <script>
+    function search(engine) {
+      const query = document.getElementById('searchQuery').value;
+      let url = '';
+
+      if (engine === 'google') {
+        url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      } else if (engine === 'youtube') {
+        url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+      } else if (engine === 'gmail') {
+        url = `https://mail.google.com/`;
+      } else if (engine === 'nid') {
+        url = `https://services.nidw.gov.bd/nid-pub/`;
+      } else if (engine === 'land') {
+        url = `https://land.gov.bd/`;
+      } else if (engine === 'facebook') {
+        url = `https://www.facebook.com/search/top/?q=${encodeURIComponent(query)}`;
+      } else if (engine === 'twitter') {
+        url = `https://twitter.com/search?q=${encodeURIComponent(query)}`;
+      } else if (engine === 'instagram') {
+        url = `https://www.instagram.com/explore/tags/${encodeURIComponent(query)}/`;
+      } else if (engine === 'linkedin') {
+        url = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(query)}`;
+      }
+
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
